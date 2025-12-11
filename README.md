@@ -1,16 +1,38 @@
-# React + Vite
+**Лабораторная работа №8. Введение в React + JSX**
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+<img width="932" height="841" alt="Снимок экрана 2025-12-11 102255" src="https://github.com/user-attachments/assets/143f9198-6e0d-44b9-ae3b-a54347bb51d1" />
 
-Currently, two official plugins are available:
+<img width="1852" height="913" alt="Снимок экрана 2025-12-11 102203" src="https://github.com/user-attachments/assets/892eca25-15e1-484f-b243-8cbfaa4b3707" />
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+**Простое ToDo-приложение на React**
 
-## React Compiler
+Это минимальное ToDo-приложение, реализованное с использованием функциональных компонентов, хука `useState` для управления состоянием и `useEffect` для сохранения задач в `localStorage`. Добавлена кнопка «Очистить всё», современный дизайн с иконками и анимациями.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+*Функциональность*
+- Добавление новых задач через форму
+- Удаление отдельных задач
+- Кнопка «Очистить всё»
+- Автоматическое сохранение задач в `localStorage` (при перезагрузке страницы задачи остаются)
+- Приятный современный интерфейс с градиентным фоном, карточкой, анимациями и иконками (Font Awesome)
 
-## Expanding the ESLint configuration
+**Что такое компонент, пропсы и состояние?**
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- Компонент — это независимый, переиспользуемый блок интерфейса. В React приложение состоит из дерева компонентов (например, App — главный, AddTaskForm — форма добавления, ToDoList — список задач, ToDoItem — отдельная задача). Каждый компонент отвечает только за свою часть экрана.
+- Пропсы (props) — это данные, которые родительский компонент передаёт дочернему. Они только для чтения (нельзя изменить внутри дочернего компонента). В моём приложении App передаёт функции addTask и removeTask как пропсы в дочерние компоненты, а ToDoList передаёт объект task в ToDoItem.
+- Состояние (state) — это внутренние данные компонента, которые могут меняться со временем. В приложении состояние tasks (массив задач) хранится в главном компоненте App с помощью хука useState. Когда мы добавляем или удаляем задачу, меняем состояние через setTasks, и React автоматически перерисовывает интерфейс.
+
+**Какую часть кода помог написать ИИ?**
+
+ИИ-ассистент (Grok) помог:
+
+1) Сгенерировать базовую структуру всех компонентов (App, AddTaskForm, ToDoList, ToDoItem).
+2) Написать логику работы с useState и useEffect для сохранения задач в localStorage.
+3) Реализовать кнопку «Очистить всё» и красивые стили с анимациями, иконками и карточкой.
+4) Объяснить, почему нужно импортировать useState из 'react' и как правильно передавать пропсы.
+
+Без ИИ я бы потратила  намного больше времени на поиск правильной структуры и отладку.
+
+**Что вы поняли о компонентном подходе?**
+
+Компонентный подход в React кардинально отличается от классического (jQuery-подобного). Раньше мы думали императивно: «как вручную изменить DOM» (найти элемент и поменять текст/класс). В React мы думаем декларативно: описываем, как должен выглядеть интерфейс при текущем состоянии данных, а React сам решает, что и как обновить на странице.
+Это делает код чище, предсказуемее и проще в поддержке: меняем только состояние (setTasks), а перерисовка происходит автоматически и только там, где нужно. Плюс компоненты легко переиспользовать и тестировать.
